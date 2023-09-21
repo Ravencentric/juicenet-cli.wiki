@@ -18,7 +18,7 @@ This will be the config you pass to [NYUU_CONFIG_PRIVATE](https://github.com/Rav
     "article-size":       "700K",
     "subject":            "${rand(20)}",
     "comment":            "",
-    "from":               "${rand(10)}@$${rand(5)}.${rand(3)}",
+    "from":               "${rand(10)}@${rand(5)}.${rand(3)}",
     "groups":             "alt.binaries.boneless",
     "yenc-name":          "${rand(15)}",
     
@@ -30,8 +30,8 @@ This will be the config you pass to [NYUU_CONFIG_PRIVATE](https://github.com/Rav
     "check-post-tries":   2,
     
     " *** NZB Options *** ":0,
-    "out":                "${filename}.nzb",
-    "overwrite":          false,
+    "out":                "{filename}.nzb",
+    "overwrite":          true,
     "nzb-subject":        "[{filenum}/{files}] - \"{filename}\" yEnc ({part}/{parts}) {filesize}",
     
     " *** Other Options *** ":0,
@@ -53,7 +53,7 @@ This will be the config you pass to [NYUU_CONFIG_PRIVATE](https://github.com/Rav
 This config does not obfuscate anything and public indexers will index it.
 This will be the config you pass to [NYUU_CONFIG_PUBLIC](https://github.com/Ravencentric/juicenet/blob/main/juicenet.yaml.example#L4).
 
-The `"from": "${rand(10)}@$${rand(5)}.${rand(3)}"` is still randomized but you can always change it.
+The `"from": "${rand(10)}@${rand(5)}.${rand(3)}"` is still randomized but you can always change it.
 
 ```json
 {
@@ -81,7 +81,7 @@ The `"from": "${rand(10)}@$${rand(5)}.${rand(3)}"` is still randomized but you c
     
     " *** NZB Options *** ":0,
     "out":                "{filename}.nzb",
-    "overwrite":          false,
+    "overwrite":          true,
     "nzb-subject":        "[{filenum}/{files}] - \"{filename}\" yEnc ({part}/{parts}) {filesize}",
     
     " *** Other Options *** ":0,
@@ -100,8 +100,22 @@ The `"from": "${rand(10)}@$${rand(5)}.${rand(3)}"` is still randomized but you c
 
 # Schizo
 
-This is an alternative private config that obfuscates the obfuscation for ultimate schizophrenia.
+This is an alternative private config that randomizes the length of the randomizer for the schizophrenic.
 
+Explanation:
+```js
+${rand(Math.floor(Math.random()*(30-10)+10))}
+/*
+Format: Math.floor(Math.random()*(MAX-MIN)+MIN)
+Replace the Max and Min values with whatever you feel like it.
+
+In this example, this creates a random integer between 10 and 30,
+which is then used as an argument for the rand() function to generate
+a random string of that length
+*/
+```
+
+Config:
 ```json
 {
 " *** Server Options *** ":0,
@@ -130,7 +144,7 @@ This is an alternative private config that obfuscates the obfuscation for ultima
 
 " *** NZB Options *** ":0,
 "out":                "${filename}.nzb",
-"overwrite":          false,
+"overwrite":          true,
 "nzb-subject":        "[${filenum}/${files}] - \"${filename}\" yEnc (${part}/${parts}) ${filesize}",
 
 " *** Other Options *** ":0,
