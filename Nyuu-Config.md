@@ -69,7 +69,7 @@ The `"from": "${rand(10)}@$${rand(5)}.${rand(3)}"` is still randomized but you c
     " *** Article Options *** ":0,
     "article-size":       "700K",
     "comment":            "",
-    "from":               "${rand(10)}@$${rand(5)}.${rand(3)}",
+    "from":               "${rand(10)}@${rand(5)}.${rand(3)}",
     "groups":             "alt.binaries.boneless",
     
     " *** Check Options *** ":0,
@@ -80,7 +80,7 @@ The `"from": "${rand(10)}@$${rand(5)}.${rand(3)}"` is still randomized but you c
     "check-post-tries":   2,
     
     " *** NZB Options *** ":0,
-    "out":                "${filename}.nzb",
+    "out":                "{filename}.nzb",
     "overwrite":          false,
     "nzb-subject":        "[{filenum}/{files}] - \"{filename}\" yEnc ({part}/{parts}) {filesize}",
     
