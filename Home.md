@@ -30,5 +30,14 @@ As you can see, most of these are quite self explanatory. So I'm only going to c
 
 This is what you'll use for BDMVs or anything else that can't be handled by extensions alone.
 
+When I say `<path>`, I mean the path you pass to the cli like `python juicenet.py D:\data\usenet\complete`
+
 Some examples:
-- `*/` - match subdirs 
+- `*/` - match all sub directories present in `<path>` *(This is the default if you pass `--match` without `--pattern`)*
+- `*/*/` - match subdirectories within the subdirectories present in `<path>`. You can keep on going with like `*/*/*/...` and it's like controlling the depth.
+- `**/` - recursively match all subdirectories at all depths in `<path>`
+- `*BDMV*/` - match every subdirectory with the word "BDMV" in `<path>`
+
+Notice how the patterns end with `/`, this indicates that you want to match *folders*. If you do `*/*.txt` then it's going to match all text files in the root subdirectories of `<path>`
+
+Feel free to ask ChatGPT about it or https://docs.python.org/3/library/glob.html
