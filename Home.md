@@ -2,7 +2,6 @@
 
 ```console
 > python .\juicenet.py --help
-> python .\juicenet.py --help
 Usage: juicenet.py [-h] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]] path
 
 Crude CLI tool to upload files to Usenet using Nyuu and ParPar
