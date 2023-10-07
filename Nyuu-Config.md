@@ -1,4 +1,6 @@
-# Private
+You can read what all the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt).
+
+## Private
 
 This config obfuscates everything so public indexers can't index it.
 This will be the config you pass to [NYUU_CONFIG_PRIVATE](https://github.com/Ravencentric/juicenet/blob/main/juicenet.yaml.example#L3).
@@ -48,7 +50,7 @@ This will be the config you pass to [NYUU_CONFIG_PRIVATE](https://github.com/Rav
     }
 ```
 
-# Public
+## Public
 
 This config does not obfuscate anything and public indexers will index it.
 This will be the config you pass to [NYUU_CONFIG_PUBLIC](https://github.com/Ravencentric/juicenet/blob/main/juicenet.yaml.example#L4).
@@ -98,7 +100,7 @@ The `"from": "${rand(10)}@${rand(5)}.${rand(3)}"` is still randomized but you ca
     }
 ```
 
-# Schizo
+## Schizo
 
 This is an alternative private config that randomizes the length of the randomizer for the schizophrenic.
 
