@@ -162,3 +162,13 @@ Config:
 "subdirs":            "keep"
 }
 ```
+
+## Explanation:
+
+You can understand what most of the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt) but I'll explain some of them here:
+
+- `${rand(N)}` - This is a [token](https://github.com/animetosho/Nyuu/blob/master/help-full.txt#L87-L110) accepted by various different options which results in a random string `N` characters long. We use this to obfuscate the uploaded nzbs to prevent them from being taken down by DMCAs and getting indexed by public indexers. All your uploads must randomize `--subject`, `--from`, and `--yenc-name`.
+- `--token-eval` - This option expands on the tokens like `${rand(N)}` and allows us to input javascript. We can use this to do something like `Math.floor(Math.random()*(max-min)+min)` where `max` and `min` are numbers and the function will then result a random number between `max` and `min`. For example, `${rand(Math.floor(Math.random()*(30-10)+10))}` with `--token-eval` will give us a random string that's between 30 to 10 characters long. Feel free to adjust the `min-max` values.
+  - Note: You'll have to change your tokens based on whether `token-eval` is true or false. `{filename}` will work without `token-eval` but you'll have to change it to `${filename}` to make it work with `--token-eval`
+- `--nzb-subject` - This is what will be written inside the `.nzb` file created. We do not want to obfuscate this. We can again use more of the built in tokens to format this in a way we like. We'll be using `[${filenum}/${files}] - "${filename}" yEnc (${part}/${parts}) ${filesize}` (following the [yenc standard](http://www.yenc.org/yenc-draft.1.3.txt)) which results in `[1/7] - &quot;Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv&quot; yEnc (1/483) 346054287`
+- `--dump-failed-posts` - This options writes any failed posts to a user defined directory, which we can then repost.
