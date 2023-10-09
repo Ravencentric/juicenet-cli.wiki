@@ -77,7 +77,12 @@ Brief explanation of each option:
 11. `--pattern [*/ ...]`
     - Specify the glob pattern(s) to be matched in pattern matching mode. You can provide one or more patterns to select specific files/folders for upload when pattern matching mode is enabled.
     - If you do not specify this, it'll default to `*/` which translates to "every top subdirectory in path"
-    - Example: `juicenet "path/to/folder" --match --pattern *.mkv *BDMV*/` *(This example will grab all the mkv files and folders with the word "BDMV" in them)*
+    - Example Usage: `juicenet "path/to/folder" --match --pattern *.mkv *BDMV*/` *(This example will grab all the mkv files and folders with the word "BDMV" in them)*
+    - Example Patterns:
+      - `*/` - match all subdirectories present in the root of `<path>` *(This is the default if you pass `--match` without `--pattern`)*
+      - `*/*/` - match subdirectories within the subdirectories present in `<path>`. You can keep on going with like `*/*/*/...` and it's like controlling the depth.
+      - `**/` - recursively match all subdirectories at all depths in `<path>`
+      - `*BDMV*/` - match every subdirectory with the word "BDMV" in `<path>`
 
 13. `--debug`
     - Show logs for debugging purposes
