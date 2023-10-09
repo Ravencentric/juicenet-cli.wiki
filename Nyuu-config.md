@@ -104,7 +104,7 @@ The `"from": "${rand(10)}@${rand(5)}.${rand(3)}"` is still randomized but you ca
 
 This is an alternative private config that randomizes the length of the randomizer for the schizophrenic.
 
-Explanation:
+Explanation
 ```js
 ${rand(Math.floor(Math.random()*(30-10)+10))}
 /*
