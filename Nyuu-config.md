@@ -163,7 +163,7 @@ Config:
 }
 ```
 
-## Explanation:
+## Explanation
 
 You can understand what most of the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt) but I'll explain some of them here:
 
