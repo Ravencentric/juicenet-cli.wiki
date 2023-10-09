@@ -40,10 +40,10 @@ Brief explanation of each option:
 
 3. `--config CONFIG`
    - Specify the path to configuration file
-   - If this path is wrong or unspecified, script will fallback to the env variable called `JUICENET_CONFIG`, and if that's not present either, it'll again fallback to config file present in currnet working directory, and if that's not present it'll stop and error
+   - If this path is wrong or unspecified, script will fallback to the env variable called `JUICENET_CONFIG`, and if that's not present either, it'll again fallback to config file present in current working directory, and if that's not present it'll stop and error
    - The env variable `JUICENET_CONFIG` is quite handy, allowing you to set and forget it and not having to bother passing `--config` everytime
    - If `JUICENET_CONFIG` is defined, it'll never fallback to config file present in current working directory but it can still be overriden by manually specifying `--config`
-   - The order of precedence, if all three are present, is: command-line argument > environment variable > local file in the current working directory
+   - The order of precedence, if all three are present, is: `command-line argument > environment variable > config file in the current working directory`
    - Example: `juicenet --config path/to/juicenet.yaml`
 
 4. `--version`
