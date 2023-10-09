@@ -44,7 +44,7 @@ Brief explanation of each option:
    - The env variable `JUICENET_CONFIG` is quite handy, allowing you to set and forget it and not having to bother passing `--config` everytime
    - If `JUICENET_CONFIG` is defined, it'll never fallback to config file present in current working directory but it can still be overriden by manually specifying `--config`
    - The order of precedence, if all three are present, is: command-line argument > environment variable > local file in the current working directory
-   - Example: `juicenet --config path/to/my_config.yaml`
+   - Example: `juicenet --config path/to/juicenet.yaml`
 
 4. `--version`
    - Print the current version and exit
