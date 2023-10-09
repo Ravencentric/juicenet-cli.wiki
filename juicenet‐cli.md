@@ -1,0 +1,92 @@
+# juicenet-cli
+
+```console
+juicenet --help
+Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]] [path]
+
+Crude CLI tool to upload files to Usenet using Nyuu and ParPar
+
+Positional Arguments:
+  path                  Directory containing your files (default: CWD)
+
+Options:
+  -h, --help            show this help message and exit
+  --config CONFIG       Use your public config
+  --version             Print juicenet version
+  --public              Use your public config
+  --nyuu                Only run Nyuu
+  --parpar              Only run ParPar
+  --raw                 Only repost raw articles
+  --skip-raw            Skip reposting raw articles
+  --match               Enable pattern matching mode
+  --pattern [*/ ...]    Specify the glob pattern(s) to be matched in pattern matching mode
+  --debug               Show logs
+  --move                Move files into their own directories. This will move foobar.ext to foobar/foobar.ext
+  --exts [mkv mp4 ...]  Look for these extensions in <path> (ignores config)
+```
+
+## Commands
+
+Brief explanation of each option:
+
+1. `path`
+   - The directory containing the files you want to upload to Usenet
+   - Defaults to Current working directory (CWD) if not provided
+   - Example: `juicenet "/path/to/upload/directory"`
+
+2. `-h, --help`
+   - Display the help message and exit the program
+   - Example: `juicenet --help`
+
+3. `--config CONFIG`
+   - Specify the path to configuration file
+   - If this path is wrong or unspecified, script will fallback to the env variable called `JUICENET_CONFIG`, and if that's not present either, it'll again fallback to config file present in currnet working directory, and if that's not present it'll stop and error
+   - The env variable `JUICENET_CONFIG` is quite handy, allowing you to set and forget it and not having to bother passing `--config` everytime
+   - If `JUICENET_CONFIG` is defined, it'll never fallback to config file present in current working directory but it can still be overriden by manually specifying `--config`
+   - The order of precedence, if all three are present, is: command-line argument > environment variable > local file in the current working directory
+   - Example: `juicenet --config path/to/my_config.yaml`
+
+4. `--version`
+   - Print the current version and exit
+   - Example: `juicenet --version`
+
+5. `--public`
+   - Use your public nyuu config if both private and public are specified. If you haven't specified a public config, it'll fall back to using the private config but still seperate the output into `output/public/`. This is intentional and a "feature" so I can use the same config to post it both privately and publicly while keeping them seperate
+   - Example: `juicenet "path/to/folder" --public`
+
+6. `--nyuu`
+   - Only run Nyuu, in case you already have the par2 files generated
+   - Example: `juicenet "path/to/folder" --nyuu`
+
+7. `--parpar`
+   - Only run ParPar, in case you don't want to let the script upload
+   - Example: `juicenet "path/to/folder" --parpar`
+
+8. `--raw`
+   - Only repost raw articles
+   - Example: `juicenet --raw`
+
+9. `--skip-raw`
+   - Skip reposting raw articles. This will do everything as usual minus the reposting raw articles part
+   - Example: `juicenet "path/to/folder" --skip-raw`
+
+10. `--match`
+   - Enable pattern matching mode. Useful for times when extensions aren't enough, e.g., BDMVs. This is meant to be used with the next option.
+   - Example: `juicenet "path/to/folder" --match`
+
+11. `--pattern [*/ ...]`
+    - Specify the glob pattern(s) to be matched in pattern matching mode. You can provide one or more patterns to select specific files/folders for upload when pattern matching mode is enabled.
+    - If you do not specify this, it'll default to `*/` which translates to "every top subdirectory in path"
+    - Example: `juicenet "path/to/folder" --match --pattern *.mkv *BDMV*/` *(This example will grab all the mkv files and folders with the word "BDMV" in them)*
+
+13. `--debug`
+    - Show logs for debugging purposes
+    - Example: `juicenet "path/to/folder" --debug`
+
+13. `--move`
+    - Organize files into individual directories for easier manual uploading. I would not recommened moving files. Do note moving will fail if your file is being used by another process, e.g, seeding.
+    - Example: `juicenet "path/to/folder" --move`
+
+14. `--exts [mkv mp4 ...]`
+    - Specify extensions to look for in the specified directory. This let you pass any extensions you wish while ignoring the extensions defined in the config file.
+    - Example: `juicenet "path/to/folder" --exts mkv mp4 epub`
