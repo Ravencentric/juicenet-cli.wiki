@@ -1,4 +1,4 @@
-# juicenet-cli
+## juicenet-cli
 
 ```console
 juicenet --help
