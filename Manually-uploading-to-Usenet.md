@@ -1,4 +1,4 @@
-This page covers the process of manually uploading a file to usenet. You do not need to know this to use the script. This is essentially what the script does.
+This page covers the process of manually uploading a file to usenet. You do not need to know this to use the `juicenet-cli`. This is essentially what the it does.
 
 ## Prerequisites
 
