@@ -1,7 +1,7 @@
 - ### [Home](https://github.com/Ravencentric/juicenet-cli/wiki)
 - ### [juicenet-cli](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli)
     - ### [Commands](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli#commands)
-- ### [Nyuu Configs](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config)
+- ### [Nyuu Configs](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-configs)
     - ### [Private](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#private)
     - ### [Public](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#public)
     - ### [Schizo](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#schizo)
