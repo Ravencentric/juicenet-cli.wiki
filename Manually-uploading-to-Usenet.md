@@ -55,7 +55,7 @@ After this, you will now have additional par2 files like this:
 
 ## Nyuu
 
-Now that we have the a file with par2 files, we have to upload it. You can checkout the nyuu config [here](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config). The upload command will look something like this:
+Now that we have the our video file with it's corresponding par2 files, we have to upload it. You can checkout the Nyuu configs [here](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-configs). The upload command will look something like this:
 
 ```shell
 nyuu -C "/path/to/config.json" -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol00+01.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol01+02.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol03+04.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol07+08.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol15+16.par2"
