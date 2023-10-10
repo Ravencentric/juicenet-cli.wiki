@@ -1,4 +1,16 @@
-You can read what all the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt).
+You can read what all the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt). 
+You don't need to know what each option does. Most likely you'll be good to go by just replacing the dummy values.
+You should also consider using a paid BLOCK account for uploading.
+
+## Dummy values
+
+All three of the provided configs below have 3 dummy values that you need to replace before using:
+- `"host":               "your.provider.com",`
+- `"user":               "coolusername",`
+- `"password":           "123password",`
+- `"dump-failed-posts":  "/path/to/folder",` *(Windows paths must use double backslashes `\\` instead, e.g, `D:\\path\\to\\folder`)*
+
+Only modify the other values if you know what you're doing
 
 ## Private
 
