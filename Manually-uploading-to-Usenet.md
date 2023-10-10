@@ -1,7 +1,3 @@
-# Manually uploading to usenet
-
-This page merely exists as a source to learn how the uploading works. You don't need to know this for using the script but this is essentially what the script does.
-
 ## Prerequisites
 
 ### Linux
