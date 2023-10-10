@@ -167,8 +167,6 @@ Config:
 
 You can understand what most of the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt) but I'll explain some of them here:
 
-Certainly, here's the provided content divided into further nested bullets without altering the content:
-
 - `${rand(N)}`
   - This is a [token](https://github.com/animetosho/Nyuu/blob/master/help-full.txt#L87-L110) accepted by various different options, resulting in a random string `N` characters long.
   - We use this to obfuscate uploaded nzbs to prevent them from being taken down by DMCAs and getting indexed by public indexers.
