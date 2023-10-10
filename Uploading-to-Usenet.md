@@ -91,3 +91,4 @@ Both of the above commands will start uploading our video and par2 files and out
 ```shell
 nyuu -C "/path/to/config.json" --log-time --skip-errors all --delete-raw-posts --input-raw-posts "/path/to/your/dump/as/defined/in/config"
 ```
+And, this is what "reposting raw articles" is. By default, `juicenet-cli` will check for and try reposting raw articles every run.
