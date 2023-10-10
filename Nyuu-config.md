@@ -168,24 +168,25 @@ Config:
 You can understand what most of the options do [here](https://github.com/animetosho/Nyuu/blob/master/help-full.txt) but I'll explain some of them here:
 
 - `${rand(N)}`
-  - This is a [token](https://github.com/animetosho/Nyuu/blob/master/help-full.txt#L87-L110) accepted by various different options, resulting in a random string `N` characters long.
-  - We use this to obfuscate uploaded nzbs to prevent them from being taken down by DMCAs and getting indexed by public indexers.
-  - All your uploads must randomize `--subject`, `--from`, and `--yenc-name`.
+  - This is a [token](https://github.com/animetosho/Nyuu/blob/master/help-full.txt#L87-L110) accepted by various different options, resulting in a random string `N` characters long
+  - You use this to obfuscate uploaded nzbs to prevent them from being taken down by DMCAs and getting indexed by public indexers
+  - For private uploads, you should randomize `--subject`, `--from`, and `--yenc-name`
+  - For public uploads, it's mostly upto you. If you randomize `--subject` and `--yenc-name`, then it won't get picked up by public indexers like NZBKing but it'll work just as expected if you share the NZB file
 
 - `--token-eval`
-  - This option expands on the tokens like `${rand(N)}`.
-  - It allows us to input JavaScript.
-  - For example, you can use it to generate a random number between `max` and `min` using `Math.floor(Math.random() * (max - min) + min)`.
-  - Adjust the `min` and `max` values as needed.
-  - **Note:** You'll have to change your tokens based on whether `token-eval` is true or false. `{filename}` will work without `token-eval`, but you'll have to change it to `${filename}` to make it work with `--token-eval`.
+  - This option expands on the tokens like `${rand(N)}`
+  - It allows us to input JavaScript
+  - For example, you can use it to generate a random number between `max` and `min` using `Math.floor(Math.random() * (max - min) + min)` and then feed that random number to `${rand(N)}`
+  - Adjust the `min` and `max` values as you like
+  - **Note:** You'll have to change your tokens based on whether `token-eval` is true or false. `{filename}` will work without `token-eval`, but you'll have to change it to `${filename}` to make it work with `--token-eval`
 
 - `--nzb-subject`
-  - This is what will be written inside the `.nzb` file created.
-  - We do not want to obfuscate this.
-  - We can again use more of the built-in tokens to format this in a way we like.
-  - We'll be using `[${filenum}/${files}] - "${filename}" yEnc (${part}/${parts}) ${filesize}` format (following the [yenc standard](http://www.yenc.org/yenc-draft.1.3.txt)).
-  - This results in `[1/7] - &quot;Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv&quot; yEnc (1/483) 346,054,287`.
+  - This is what will be written inside the `.nzb` file created
+  - You do not want to obfuscate this for either private or public since this will only ever be accessible to someone who already has the `.nzb` file
+  - You can again use more of the built-in tokens to format this in a way we like
+  - I'll be using `[${filenum}/${files}] - "${filename}" yEnc (${part}/${parts}) ${filesize}` format, following the [yenc standard](http://www.yenc.org/yenc-draft.1.3.txt)
+  - This results in `[1/7] - &quot;Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv&quot; yEnc (1/483) 346,054,287`
 
 - `--dump-failed-posts`
-  - This option writes any failed posts to a user-defined directory.
-  - You can then repost these failed posts as needed.
+  - This option writes any failed posts to a user-defined directory
+  - You can then repost these failed posts as needed
