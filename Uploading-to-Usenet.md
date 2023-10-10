@@ -63,9 +63,9 @@ Now that we have the a file with par2 files, we have to upload it. You can check
 nyuu -C "/path/to/config.json" -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol00+01.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol01+02.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol03+04.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol07+08.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol15+16.par2"
 ```
 
-As you can see, you have to explicitly pass each file and it's par2 files to Nyuu and tell it to make a single output `nzb` with `-o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb"`. This is quite tedious if you had to do this manually for every episode.
+As you can see, you have to explicitly pass each file and it's par2 files to Nyuu and tell it to make a single output `nzb` with `-o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb"`. Not really ideal, considering doing this for every episode would be tedious.
 
-This is what `juicenet-cli` does, it grabs the corresponding par2 files with a glob match and then passes them to Nyuu like the above command.
+This is also what `juicenet-cli` does, it grabs the corresponding par2 files with a glob match and then passes them to Nyuu like the above command.
 
 Alternatively, you can move the files into a folder as such:
 
