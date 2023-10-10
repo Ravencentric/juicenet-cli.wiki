@@ -18,57 +18,75 @@ This page merely exists as a source to learn how the uploading works. You don't 
 1. [animetosho/Nyuu](https://github.com/animetosho/Nyuu) - You need version [`a4b1712`](https://github.com/animetosho/Nyuu/commit/a4b1712d77faeacaae114c966c238773acc534fb) or newer. [v0.4.1 is outdated and you shouldn't use it](https://github.com/animetosho/Nyuu/releases/tag/v0.4.1). Until animetosho uploads a new release, you can grab the [Windows binary here](https://github.com/Ravencentric/Nyuu/releases/latest).
 2. [animetosho/ParPar](https://github.com/animetosho/ParPar)
 
-## Getting your files ready
+## Getting Started
 
-Let's assume I have this file:
+Let's assume I want to upload this file:
 
 ```txt
 Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv
 ```
 
-Now first thing we'll do is move it inside a folder named exactly like the filename.
-
-```txt
-Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group/
-└── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv
-```
-
-That's pretty much it. You'll have to do this for every episode, whether manually or automatically is up to you.
-
 ## Parpar
 
-Parpar is a tool to create PAR2 files. PAR2 files are very important because they are parity data that can be used to recover missing or damaged files. You must generate PAR2 files for every single episode you upload. This can be done easily with the following command:
+Parpar is a tool to create PAR2 files. PAR2 files are very important because they are parity data that can be used to recover missing or damaged files. You must generate PAR2 files for every single file you upload. This can be done easily with the following command:
 
 ```shell
-parpar -s700k --slice-size-multiple=700K --max-input-slices=4000 -r1n*1.2 -R --filepath-format outrel -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv"
+parpar -s700k --slice-size-multiple=700K --max-input-slices=4000 -r1n*1.2 -R --filepath-format basename -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv"
 ```
 
-The `--filepath-format` is extremely important and might change depending on your use case. I heavily encourage you to read [this](https://gist.github.com/cannibalChipper/af6ee62afa0302b581b7e7a8ac3f9a19)
+In this case, I'm uploading a singular episode where paths don't matter so I'll use `--filepath-format basename` which discards all the paths and only keeps the basename. `path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv` will become `Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv`.
+
+`juicenet-cli` has a very basic check for whether the input is a file or a directory, and uses `basename` for files and `outrel` for not files. `outrel` preserves all the paths relative to the output. SABnzbd can then reconstruct the folder structure from the PAR2 files, allowing you to preserve folder structure where it matters, e.g, BDMVs, without RAR.
+
+The `--filepath-format` has more options and might change depending on your use case. You can read more about it [here](https://github.com/Ravencentric/juicenet-cli/wiki/ParPar-Filepath-Formats).
 
 You can read what the other options do [here](https://github.com/animetosho/ParPar/blob/master/help.txt) but they'll mostly remain constant.
 
-After this, your folder will look like this:
+After this, you will now have additional par2 files like this:
 
 ```txt
-Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group/
+.
 ├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv
-├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.par2
-├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.vol00+01.par2
-├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.vol01+02.par2
-├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.vol03+04.par2
-├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.vol07+08.par2
-└── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.vol15+16.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol00+01.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol01+02.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol03+04.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol07+08.par2
+└── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol15+16.par2
 ```
 
 ## Nyuu
 
-This is the simplest step. All you have to do is just run `nyuu` on the folder `Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group` containing our video and par2 files.
+Now that we have the a file with par2 files, we have to upload it. You can checkout the nyuu config [here](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config). The upload command will look something like this:
 
 ```shell
-nyuu -C "/path/to/config.json" -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group"
+nyuu -C "/path/to/config.json" -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol00+01.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol01+02.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol03+04.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol07+08.par2" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol15+16.par2"
 ```
 
-This will start uploading the folder containing our video and par2 files and output the `.nzb` file once it's done. It will also dump any failed posts to a user defined folder in the config. We'll have to repost these failed posts by running the following command:
+As you can see, you have to explicitly pass each file and it's par2 files to Nyuu and tell it to make a single output `nzb` with `-o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb"`. This is quite tedious if you had to do this manually for every episode.
+
+This is what `juicenet-cli` does, it grabs the corresponding par2 files with a glob match and then passes them to Nyuu like the above command.
+
+Alternatively, you can move the files into a folder as such:
+
+```txt
+Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group/
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol00+01.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol01+02.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol03+04.par2
+├── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol07+08.par2
+└── Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv.vol15+16.par2
+```
+
+And, then uploading gets much simpler because you can just pass the folder to Nyuu and it'll make a single nzb out of them:
+
+```shell
+nyuu -C "/path/to/config.json" -o "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.nzb" "path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group/"
+```
+
+Both of the above commands will start uploading our video and par2 files and output the `.nzb` file once it's done. It will also dump any failed posts to a user defined folder in the config. We'll have to repost these failed posts by running the following command:
 
 ```shell
 nyuu -C "/path/to/config.json" --log-time --skip-errors all --delete-raw-posts --input-raw-posts "/path/to/your/dump/as/defined/in/config"
