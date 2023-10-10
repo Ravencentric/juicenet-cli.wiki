@@ -38,7 +38,7 @@ In this case, I'm uploading a singular episode where paths don't matter so I'll 
 
 `juicenet-cli` has a very basic check for whether the input is a file or not, and uses `basename` for files and `outrel` for not files. `outrel` preserves all the paths relative to the output. SABnzbd can then reconstruct the folder structure from the PAR2 files, allowing you to preserve folder structure where it matters, e.g, BDMVs, without RAR.
 
-The `--filepath-format` has more options and might change depending on your use case. You can read more about it [here](https://github.com/Ravencentric/juicenet-cli/wiki/ParPar-Filepath-Formats).
+`--filepath-format` has more options and might change depending on your use case. You can read more about it [here](https://github.com/Ravencentric/juicenet-cli/wiki/ParPar-Filepath-Formats).
 
 You can read what the other options do [here](https://github.com/animetosho/ParPar/blob/master/help.txt) but they'll mostly remain constant.
 
