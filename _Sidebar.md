@@ -1,4 +1,4 @@
-- ### [Home](https://github.com/Ravencentric/juicenet-cli/wiki)
+- #### [Home](https://github.com/Ravencentric/juicenet-cli/wiki)
 - ### [juicenet-cli](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli)
     - ### [Commands](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli#commands)
 - ### [Nyuu Configs](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config)
