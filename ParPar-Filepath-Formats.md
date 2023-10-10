@@ -1,5 +1,3 @@
-This page covers the process of manually uploading a file to usenet.
-
 # ParPar Filepath Formats
 
 This page covers the usage of the `--filepath-format` option in ParPar. You do not need to know this to use the script. `juicenet-cli` only uses `basename` and `outrel` out of these options. This page just explains the reasoning behind picking those two and in case you wanna learn I guess.
