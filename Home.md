@@ -14,6 +14,14 @@ Uploading stuff to usenet is tedious so I tried to make it easier.
 
 ## Pages
 
-- [juicenet-cli](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli) - Explains all the CLI options
-- [Nyuu config](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config) - Example Nyuu configs to get started with
-- [Troubleshoot](https://github.com/Ravencentric/juicenet-cli/wiki/Troubleshoot) - Contains some of the errors that the script might throw at you and how to solve them
+- [Home](https://github.com/Ravencentric/juicenet-cli/wiki)
+- [juicenet-cli](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli)
+    - [Commands](https://github.com/Ravencentric/juicenet-cli/wiki/juicenet%E2%80%90cli#commands)
+- [Nyuu Configs](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config)
+    - [Private](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#private)
+    - [Public](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#public)
+    - [Schizo](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#schizo)
+    - [Explanation](https://github.com/Ravencentric/juicenet-cli/wiki/Nyuu-config#explanation)
+- [Troubleshoot](https://github.com/Ravencentric/juicenet-cli/wiki/Troubleshoot)
+- [Manually uploading to Usenet](https://github.com/Ravencentric/juicenet-cli/wiki/Manually-uploading-to-Usenet)
+- [ParPar Filepath Formats](https://github.com/Ravencentric/juicenet-cli/wiki/ParPar-Filepath-Formats)
