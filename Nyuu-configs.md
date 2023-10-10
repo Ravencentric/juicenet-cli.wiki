@@ -8,9 +8,10 @@ All three of the provided configs below have 3 dummy values that you need to rep
 - `"host":               "your.provider.com",`
 - `"user":               "coolusername",`
 - `"password":           "123password",`
-- `"dump-failed-posts":  "/path/to/folder",` *(Windows paths must use double backslashes `\\` instead, e.g, `D:\\path\\to\\folder`)*
+- `"dump-failed-posts":  "/path/to/folder",`
+    - **NOTE:** *Windows paths must use double backslashes `\\`, e.g, `D:\\path\\to\\folder`*
 
-Only modify the other values if you know what you're doing
+Only modify the other values if you know what you're doing.
 
 ## Private
 
