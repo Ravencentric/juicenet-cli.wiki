@@ -1,5 +1,3 @@
-# ParPar Filepath Formats
-
 This page covers the usage of the `--filepath-format` option in ParPar. You do not need to know this to use the script. `juicenet-cli` only uses `basename` and `outrel` out of these options. This page just explains the reasoning behind picking those two and in case you wanna learn I guess.
 
 This is important because it allows you to preserve complex folder structures such as those in BDMVs when uploading to usenet without the need of RAR. PAR2 files can store the folder structure which can then be used by SABnzbd to reconstruct the folder structure from the PAR2 files completely eliminating the need to RAR them. [What's wrong with RAR?](https://github.com/animetosho/Nyuu/wiki/Stop-RAR-Uploads)
