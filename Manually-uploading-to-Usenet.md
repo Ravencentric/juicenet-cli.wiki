@@ -34,7 +34,7 @@ parpar -s700k --slice-size-multiple=700K --max-input-slices=4000 -r1n*1.2 -R --f
 
 In this case, I'm uploading a singular episode where paths don't matter so I'll use `--filepath-format basename` which discards all the paths and only keeps the basename. `path/to/Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv` will become `Show.S01E01.BluRay.1080p.FLAC2.0.H.265-Group.mkv`.
 
-`juicenet-cli` has a very basic check for whether the input is a file or not, and uses `basename` for files and `outrel` for not files. `outrel` preserves all the paths relative to the output. SABnzbd can then reconstruct the folder structure from the PAR2 files, allowing you to preserve folder structure where it matters, e.g, BDMVs, without RAR.
+juicenet-cli` has a very basic check for whether the input is a file or not, and uses `basename` for files and `outrel` for not files. `outrel` preserves all the paths relative to the output. SABnzbd can then reconstruct the folder structure from the PAR2 files, allowing you to preserve folder structure where it matters, e.g, BDMVs, without RAR.
 
 `--filepath-format` has more options and might change depending on your use case. You can read more about it [here](https://github.com/Ravencentric/juicenet-cli/wiki/ParPar-Filepath-Formats).
 
@@ -89,4 +89,7 @@ Both of the above commands will start uploading our video and par2 files and out
 ```shell
 nyuu -C "/path/to/config.json" --log-time --skip-errors all --delete-raw-posts --input-raw-posts "/path/to/your/dump/as/defined/in/config"
 ```
-And, this is what "reposting raw articles" is. By default, `juicenet-cli` will check for and try reposting raw articles every run.
+
+And, this is what "reposting raw articles" is.
+
+By default, `juicenet-cli` will check for and try reposting raw articles every run.
