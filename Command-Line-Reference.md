@@ -71,7 +71,7 @@ Brief explanation of each option:
    - Example: `juicenet "path/to/folder" --skip-raw`
 
 10. `--match`
-   - Enable pattern matching mode. Useful for times when extensions aren't enough, e.g., BDMVs. This is meant to be used with the next option.
+   - Enable pattern matching mode. Useful for times when extensions aren't enough, e.g., directories, BDMVs, etc. This is meant to be used with the next option.
    - Example: `juicenet "path/to/folder" --match`
 
 11. `--pattern [*/ ...]`
