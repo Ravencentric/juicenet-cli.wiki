@@ -107,5 +107,5 @@ Brief explanation of each option:
 
 ### `--exts [mkv mp4 ...]`
 
-- Specify extensions to look for in the specified directory. This let you pass any extensions you wish while ignoring the extensions defined in the config file.
+- Specify extensions to look for in the specified directory. This lets you pass any extensions you wish while ignoring the extensions defined in the config file.
 - Example: `juicenet "path/to/folder" --exts mkv mp4 epub`
