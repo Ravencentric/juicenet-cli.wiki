@@ -88,6 +88,7 @@ Brief explanation of each option:
 
 - Specify the glob pattern(s) to be matched in pattern matching mode. You can provide one or more patterns to select specific files/folders for upload when pattern matching mode is enabled.
 - If you do not specify this, it'll default to `*/` which translates to "every top subdirectory in path"
+- Make sure to quote your patterns on Linux, otherwise Linux will first glob it before passing it to juicenet
 - Example Usage: `juicenet "path/to/folder" --match --pattern *.mkv *BDMV*/` *(This example will grab all the mkv files and folders with the word "BDMV" in them)*
 - Example Patterns:
   - `*/` - match all subdirectories present in the root of `<path>` *(This is the default if you pass `--match` without `--pattern`)*
