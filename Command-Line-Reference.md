@@ -1,28 +1,29 @@
 ## juicenet
 
 ```console
-juicenet --help
-Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]] [path]
+Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match]
+                [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]]
+                [path]
 
 Crude CLI tool to upload files to Usenet using Nyuu and ParPar
 
 Positional Arguments:
-  path                  Directory containing your files (default: CWD)
+  path                  directory containing your files (default: CWD)
 
 Options:
   -h, --help            show this help message and exit
-  --config CONFIG       Use your public config
-  --version             Print juicenet version
-  --public              Use your public config
-  --nyuu                Only run Nyuu
-  --parpar              Only run ParPar
-  --raw                 Only repost raw articles
-  --skip-raw            Skip reposting raw articles
-  --match               Enable pattern matching mode
-  --pattern [*/ ...]    Specify the glob pattern(s) to be matched in pattern matching mode
-  --debug               Show logs
-  --move                Move files into their own directories. This will move foobar.ext to foobar/foobar.ext
-  --exts [mkv mp4 ...]  Look for these extensions in <path> (ignores config)
+  --config CONFIG       specify the path to your juicenet config file
+  --version             print juicenet version
+  --public              use your public config
+  --nyuu                only run Nyuu
+  --parpar              only run ParPar
+  --raw                 only repost raw articles
+  --skip-raw            skip reposting raw articles
+  --match               enable pattern matching mode
+  --pattern [*/ ...]    specify the glob pattern(s) to be matched in pattern matching mode
+  --debug               show logs
+  --move                move files into their own directories. This will move foobar.ext to foobar/foobar.ext
+  --exts [mkv mp4 ...]  look for these extensions in <path> (ignores config)
 ```
 
 ## Commands
