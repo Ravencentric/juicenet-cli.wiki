@@ -1,9 +1,7 @@
 ## juicenet
 
 ```console
-Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match]
-                [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]]
-                [path]
+Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]] [path]
 
 Crude CLI tool to upload files to Usenet using Nyuu and ParPar
 
