@@ -1,7 +1,8 @@
 ## juicenet
 
 ```console
-Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--exts [mkv mp4 ...]] [path]
+> juicenet --help
+Usage: juicenet [-h] [--config CONFIG] [--version] [--public] [--nyuu] [--parpar] [--raw] [--skip-raw] [--match] [--pattern [*/ ...]] [--debug] [--move] [--only-move] [--exts [mkv mp4 ...]] [path]
 
 Crude CLI tool to upload files to Usenet using Nyuu and ParPar
 
@@ -20,7 +21,8 @@ Options:
   --match               enable pattern matching mode
   --pattern [*/ ...]    specify the glob pattern(s) to be matched in pattern matching mode
   --debug               show logs
-  --move                move files into their own directories. This will move foobar.ext to foobar/foobar.ext
+  --move                move files into their own directories (foobar.ext -> foobar/foobar.ext)
+  --only-move           move files into their own directories (foobar.ext -> foobar/foobar.ext) and exit
   --exts [mkv mp4 ...]  look for these extensions in <path> (ignores config)
 ```
 
@@ -102,8 +104,13 @@ Brief explanation of each option:
 
 ### `--move`
 
-- Organize files into individual directories for easier manual uploading. I would not recommened moving files. Do note moving will fail if your file is being used by another process, e.g, seeding.
+- Organize files into individual directories for easier manual uploading. I would not recommened moving files. Do note moving will fail if your file is being used by another process, e.g, seeding. This will first move your files and then process them as usual.
 - Example: `juicenet "path/to/folder" --move`
+
+### `--only-move`
+
+- Organize files into individual directories for easier manual uploading. I would not recommened moving files. Do note moving will fail if your file is being used by another process, e.g, seeding. This will move your files and exit.
+- Example: `juicenet "path/to/folder" --only-move`
 
 ### `--exts [mkv mp4 ...]`
 
