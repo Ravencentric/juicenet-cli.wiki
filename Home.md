@@ -1,3 +1,6 @@
+# UNMAINTAINED
+This wiki is no longer maintained. For up-to-date documentation, refer to https://ravencentric.github.io/juicenet-docs/
+
 ## Pages
 
 - [Home](https://github.com/Ravencentric/juicenet-cli/wiki)
